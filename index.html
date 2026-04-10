@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salman’s 60 Day Trading Mission</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Inter',sans-serif;
+  background:radial-gradient(circle at top,#0f172a,#020617);
+  color:#e2e8f0;
+}
+
+.container{max-width:1400px;margin:auto;padding:20px}
+
+h1{
+  font-size:32px;
+  font-weight:800;
+  margin-bottom:10px;
+}
+
+.sub{
+  opacity:.6;
+  margin-bottom:20px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:2fr 1fr;
+  gap:20px;
+}
+
+@media(max-width:900px){
+  .grid{grid-template-columns:1fr}
+}
+
+.card{
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:20px;
+  padding:20px;
+  backdrop-filter:blur(20px);
+  box-shadow:0 10px 40px rgba(0,0,0,0.5);
+  transition:.3s;
+}
+
+.card:hover{
+  transform:translateY(-6px);
+  border-color:#38bdf8;
+}
+
+.section-title{
+  font-weight:600;
+  margin-bottom:10px;
+  color:#7dd3fc;
+}
+
+.check{
+  margin:8px 0;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.check input{
+  transform:scale(1.2);
+}
+
+button{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:12px;
+  background:linear-gradient(135deg,#38bdf8,#6366f1);
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+  margin-top:10px;
+}
+
+.progress{
+  height:6px;
+  background:#020617;
+  border-radius:10px;
+  overflow:hidden;
+  margin-top:10px;
+}
+
+.bar{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,#38bdf8,#22c55e);
+}
+
+.lock{
+  position:fixed;
+  inset:0;
+  background:#000c;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:999;
+}
+
+.lock-box{
+  background:#020617;
+  padding:30px;
+  border-radius:20px;
+  text-align:center;
+}
+
+.lock-box h2{margin-bottom:10px}
+.lock-box p{opacity:.7}
+
+.mission{
+  font-size:14px;
+  line-height:1.6;
+  opacity:.8;
+}
+
+.bad{
+  color:#ef4444;
+  margin-top:10px;
+  font-weight:bold;
+}
+
+.good{
+  color:#22c55e;
+  margin-top:10px;
+  font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="lock" class="lock">
+  <div class="lock-box">
+    <h2>🚫 Not Today, Bro</h2>
+    <p>You haven’t earned the right to open charts.</p>
+    <button onclick="unlock()">Fine, I’ll work 😤</button>
+  </div>
+</div>
+
+<div class="container">
+
+<h1>💰 60 Day Trading Mission</h1>
+<p class="sub">No excuses. No shortcuts. Just discipline.</p>
+
+<div class="grid">
+
+<div class="card">
+  <div class="section-title">🌅 Morning Setup (Mandatory)</div>
+  <div class="check"><input type="checkbox" onclick="update()"> Market Study</div>
+  <div class="check"><input type="checkbox" onclick="update()"> Chart Practice</div>
+  <div class="check"><input type="checkbox" onclick="update()"> Mark Levels</div>
+
+  <div class="progress"><div class="bar" id="bar"></div></div>
+
+  <div id="status" class="bad">You’re still in lazy mode.</div>
+</div>
+
+<div class="card">
+  <div class="section-title">🌙 Evening Review (Mandatory)</div>
+  <div class="check"><input type="checkbox" onclick="evening()"> Journal</div>
+  <div class="check"><input type="checkbox" onclick="evening()"> Mistake Review</div>
+
+  <div id="eveningStatus" class="bad">Future you is disappointed.</div>
+</div>
+
+<div class="card">
+  <div class="section-title">📊 Strategy Rules</div>
+  <div class="mission">
+    Setup: Breakout + Retest<br>
+    Risk: Max 1–2%<br>
+    RR: Minimum 1:2<br><br>
+    Don’t trade garbage setups.<br>
+    One good trade > 10 stupid ones.
+  </div>
+</div>
+
+<div class="card">
+  <div class="section-title">🧠 Reminder</div>
+  <div class="mission">
+    Consistency > Motivation<br>
+    Don’t think. Execute.<br><br>
+    You’re not tired.<br>
+    You’re avoiding.
+  </div>
+</div>
+
+</div>
+
+</div>
+
+<script>
+function unlock(){
+  document.getElementById("lock").style.display="none";
+}
+
+function update(){
+  let checks=document.querySelectorAll(".card:first-child input");
+  let done=0;
+  checks.forEach(c=>{if(c.checked) done++});
+  let percent=(done/checks.length)*100;
+  document.getElementById("bar").style.width=percent+"%";
+
+  if(percent===100){
+    document.getElementById("status").innerText="Alright… now you’re acting like a trader.";
+    document.getElementById("status").className="good";
+  }
+}
+
+function evening(){
+  let checks=document.querySelectorAll(".card:nth-child(2) input");
+  let done=0;
+  checks.forEach(c=>{if(c.checked) done++});
+
+  if(done===checks.length){
+    document.getElementById("eveningStatus").innerText="Good. You didn’t waste the day.";
+    document.getElementById("eveningStatus").className="good";
+  }
+}
+</script>
+
+</body>
+</html>
